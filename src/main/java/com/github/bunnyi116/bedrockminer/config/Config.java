@@ -31,31 +31,21 @@ public class Config {
 
     public static List<String> getDefaultBlockWhitelist() {
         var list = new ArrayList<String>();
-        list.add(BlockUtils.getKeyString(Blocks.BEDROCK));                  // 基岩
-        // 防误触，取消以下默认白名单
-        // list.addTask(BlockUtils.getId(Blocks.END_PORTAL));               // 末地传送门
-        // list.addTask(BlockUtils.getId(Blocks.END_PORTAL_FRAME));         // 末地传送门-框架
-        // list.addTask(BlockUtils.getId(Blocks.END_GATEWAY));              // 末地折跃门
+        list.add(BlockUtils.getKeyString(Blocks.BEDROCK));                  // Бедрок
+        list.add(BlockUtils.getKeyString(Blocks.BARRIER));                  // Барьер
+        list.add(BlockUtils.getKeyString(Blocks.PLAYER_HEAD));              // Голова игрока
+        list.add(BlockUtils.getKeyString(Blocks.PLAYER_WALL_HEAD));         // Голова игрока на стене
         return list;
     }
 
     public static List<String> getDefaultBlockBlacklistServer() {
-        // 默认方块黑名单 (用于限制的服务器, 与自定义黑名单分离)
-        var list = new ArrayList<String>();
-        list.add(BlockUtils.getKeyString(Blocks.BARRIER));                    // 屏障
-        list.add(BlockUtils.getKeyString(Blocks.COMMAND_BLOCK));              // 普通命令方块
-        list.add(BlockUtils.getKeyString(Blocks.CHAIN_COMMAND_BLOCK));        // 连锁型命令方块
-        list.add(BlockUtils.getKeyString(Blocks.REPEATING_COMMAND_BLOCK));    // 循环型命令方块
-        list.add(BlockUtils.getKeyString(Blocks.STRUCTURE_VOID));             // 结构空位
-        list.add(BlockUtils.getKeyString(Blocks.STRUCTURE_BLOCK));            // 结构方块
-        list.add(BlockUtils.getKeyString(Blocks.JIGSAW));                     // 拼图方块
-        return list;
+        return new ArrayList<String>();
     }
 
 
     public boolean isAllowBlock(Block block) {
         var mc = Minecraft.getInstance();
-        // 方块黑名单检查(服务器)
+        // Проверка серверного чёрного списка блоков
         if (!mc.isLocalServer()) {
             for (var defaultBlockBlack : blockBlacklistServer) {
                 if (BlockUtils.getKeyString(block).equals(defaultBlockBlack)) {
@@ -63,7 +53,7 @@ public class Config {
                 }
             }
         }
-        // 方块白名单检查(用户自定义)
+        // Проверка пользовательского белого списка блоков
         for (var blockBlack : blockWhitelist) {
             if (BlockUtils.getKeyString(block).equals(blockBlack)) {
                 return true;
@@ -73,7 +63,7 @@ public class Config {
     }
 
     public boolean isFloorsBlacklist(BlockPos pos) {
-        if (!floorsBlacklist.isEmpty()) {  // 楼层限制
+        if (!floorsBlacklist.isEmpty()) {  // Ограничение по высоте (слоям)
             return floorsBlacklist.contains(pos.getY());
         }
         return false;
